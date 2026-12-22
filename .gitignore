@@ -1,0 +1,21 @@
+# Made by the scripts, or installed
+node_modules/
+website/dist/
+font/.venv/
+__pycache__/
+
+# Fonts ready to send to buyers: keep them on this computer, never on a website
+/packages/
+
+# Old attempts
+/website-v1/
+/font/first-draft/
+/font/second-draft/
+/font/third-draft/
+
+# Large test pictures (the website, fonts and English pictures stay)
+/proofs/*
+!/proofs/website-desktop.png
+!/proofs/website-phone.png
+!/proofs/fonts.png
+!/proofs/english.png
