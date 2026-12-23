@@ -7,7 +7,7 @@ export const FONTS: Font[] = [
   "kind": "brush",
   "ml": "ഉത്സവം",
   "en": "Festival 2027",
-  "note": "Heavy brush with flat-cut ends",
+  "note": "Broad brush with flat-cut ends",
   "wall": "#b3201a",
   "paint": "#f3efe2",
   "small": "#f3efe2"
@@ -106,7 +106,7 @@ export const FONTS: Font[] = [
   "kind": "brush",
   "ml": "കല്യാണം",
   "en": "Save the Date",
-  "note": "Even strokes with forked ends",
+  "note": "Even strokes, gently flared",
   "wall": "#f3efe2",
   "paint": "#b3201a",
   "small": "#14141c"
@@ -183,7 +183,7 @@ export const FONTS: Font[] = [
   "kind": "brush",
   "ml": "ചായം",
   "en": "Fresh Paint",
-  "note": "Flat brush with hair lines",
+  "note": "Flat brush running dry at the ends",
   "wall": "#f3efe2",
   "paint": "#0b5a40",
   "small": "#14141c"
