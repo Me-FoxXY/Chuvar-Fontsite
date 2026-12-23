@@ -1,0 +1,12 @@
+@font-face { font-family: Hanken; src: url(/fonts/HankenGrotesk-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Mark; src: url(/fonts/utsavam.woff2) format('woff2'); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eceadf; color: #14172a; font: 400 1.0625rem/1.6 Hanken, 'Nirmala UI', system-ui, sans-serif; }
+header, main { padding: 0 clamp(1.25rem, 3.4vw, 3.25rem); }
+header a { font: 2rem/4.25rem Mark, 'Nirmala UI', sans-serif; text-decoration: none; }
+a { color: inherit; text-underline-offset: .22em; }
+main { max-width: 50rem; padding-block: clamp(3rem, 8vw, 7rem); }
+h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1; margin: 0 0 2.5rem; }
+h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; margin: 2.75rem 0 .8rem; }
+p { margin: 0 0 1rem; } ul { margin: 0; padding: 0; list-style: none; } li { padding: .75rem 0; border-top: 1px solid #14172a26; }
+:focus-visible { outline: 2px solid #16348c; outline-offset: 4px; }

@@ -1,19 +1,21 @@
-# Made by the scripts, or installed
+# Installed or built
 node_modules/
 website/dist/
-font/.venv/
 __pycache__/
 
-# Fonts ready to send to buyers: keep them on this computer, never on a website
+# This repository is public. The things we sell stay on Rahul's computer:
+# finished fonts, the scripts that draw them, greeting artwork and packages
+/font/
+/artwork/
 /packages/
+*.ttf
+*.otf
+*.zip
 
-# Old attempts
+# Old version of the site
 /website-v1/
-/font/first-draft/
-/font/second-draft/
-/font/third-draft/
 
-# Large test pictures (the website, fonts and English pictures stay)
+# Large test pictures (these four stay)
 /proofs/*
 !/proofs/website-desktop.png
 !/proofs/website-phone.png
