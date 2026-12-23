@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chuvar, Malayalam fonts for posters</title>
+  <meta name="description" content="Twenty-six Malayalam and English fonts drawn for posters, and one font of festival ornaments. Type your caption, see it in every font, and buy one or all of them.">
+  <meta name="theme-color" content="#eceadf">
+  <meta property="og:title" content="Chuvar, Malayalam fonts for posters">
+  <meta property="og:description" content="Type your caption and see it in twenty-six Malayalam poster fonts.">
+  <meta property="og:type" content="website">
+  <!-- when the site has its own address, make this a full link, such as https://example.com/share.jpg -->
+  <meta property="og:image" content="/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/HankenGrotesk-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#fonts">Skip to the fonts</a>
+
+<header class="nav" data-nav>
+  <a class="nav__brand" href="#wall" aria-label="Chuvar, back to the start"><span lang="ml" data-brand>ചുവർ</span></a>
+  <nav class="nav__links" aria-label="Chapters">
+    <a href="#fonts" data-chapter="fonts">Fonts</a>
+    <a href="#try" data-chapter="try">Try</a>
+    <a href="#letters" data-chapter="letters">Letters</a>
+    <a href="#making" data-chapter="making">Making</a>
+  </nav>
+  <a class="nav__order" href="#order">Order <span data-count>0</span></a>
+</header>
+
+<main>
+  <!-- 1. One wall, repainted for each festival. The scroll holds the brush. -->
+  <section class="wall" id="wall" aria-labelledby="title">
+    <div class="wall__pin">
+      <canvas class="wall__canvas" data-wall aria-hidden="true"></canvas>
+      <div class="wall__shade" aria-hidden="true"></div>
+      <div class="wall__words" data-words>
+        <h1 id="title">Twenty-six Malayalam fonts, drawn for&nbsp;posters</h1>
+        <p class="wall__cue">Scroll to paint the wall</p>
+      </div>
+      <ol class="wall__year" data-year aria-label="Captions painted on the wall">
+        <li><span lang="ml">വിഷു</span><small>Vishu, in Theeram</small></li>
+        <li><span lang="ml">ഓണം</span><small>Onam, in Aana</small></li>
+        <li><span lang="ml">ദീപാവലി</span><small>Deepavali, in Theenaalam</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2. A sentence in six of the fonts -->
+  <section class="saying" aria-label="About Chuvar">
+    <p class="saying__ml" lang="ml" data-saying><span data-f="utsavam">നാട്ടിലെ</span> <span data-f="idi">ഓരോ</span> <span data-f="theeram">ചുവരിനും</span> <span data-f="onappattu">ഒരു</span> <span data-f="theenaalam">കഥ</span> <span data-f="aana">പറയാനുണ്ട്</span></p>
+    <p class="saying__en" data-rise>Every wall in our land has a story to tell. Chuvar means wall, and these fonts come from the letters painted on them: festival notices, film titles, tea shop boards.</p>
+  </section>
+
+  <!-- 3. The fonts -->
+  <section class="fonts" id="fonts" aria-labelledby="fonts-title" data-section="fonts">
+    <div class="head">
+      <h2 id="fonts-title" data-split>The fonts</h2>
+      <div class="head__side" data-rise>
+        <p>Each has Malayalam, English, numbers and signs. Choose one to try your own words in it.</p>
+        <div class="filter" role="group" aria-label="Kind of font" data-filter></div>
+      </div>
+    </div>
+    <ul class="rows" data-rows></ul>
+  </section>
+
+  <!-- 4. Try -->
+  <section class="try" id="try" aria-labelledby="try-title" data-section="try">
+    <div class="try__top">
+      <h2 id="try-title" class="visually-hidden">Try the fonts</h2>
+      <div class="try__font">
+        <button type="button" data-step="-1" aria-label="Previous font">&#8592;</button>
+        <label><span class="visually-hidden">Font</span><select data-pick></select></label>
+        <button type="button" data-step="1" aria-label="Next font">&#8594;</button>
+      </div>
+      <div class="try__coats" data-coats role="group" aria-label="Wall colour"></div>
+    </div>
+    <div class="try__board" data-board role="img"></div>
+    <div class="try__bar">
+      <label class="try__say"><span>Your caption</span><input type="text" data-caption maxlength="60" lang="ml" placeholder="ഓണാശംസകൾ" enterkeyhint="done" autocomplete="off" spellcheck="false"></label>
+      <label class="check"><input type="checkbox" data-keys> Type Malayalam with English keys</label>
+      <button type="button" class="btn" data-add-current></button>
+    </div>
+    <p class="try__hint" data-hint hidden>Type <b>ONam</b> for <span lang="ml">ഓണം</span> and <b>kalyaaNam</b> for <span lang="ml">കല്യാണം</span>. Capitals change the letter: <b>N</b> <span lang="ml">ണ</span>, <b>L</b> <span lang="ml">ള</span>, <b>T</b> <span lang="ml">ട</span>. Double a vowel to make it long: <b>aa</b>, <b>ee</b>, <b>oo</b>.</p>
+  </section>
+
+  <!-- 5. Posters -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work__head">
+      <h2 id="work-title" data-split>On the street</h2>
+      <p data-rise>Six posters, set only in Chuvar fonts and ornaments.</p>
+    </div>
+    <div class="work__track" data-track tabindex="0" role="group" aria-label="Posters">
+      <figure class="sheet sheet--onam"><div class="art"><i class="orn" data-f="alankaram">a</i><p class="a" data-f="utsavam">ഓണാശംസകൾ</p><p class="b" data-f="theeram">എല്ലാ മലയാളികൾക്കും</p></div><figcaption>Onam greeting, Utsavam and Theeram</figcaption></figure>
+      <figure class="sheet sheet--film"><div class="art"><p class="b" data-f="kottaram">ഈ വിഷുവിന്</p><p class="a" data-f="idi">ഇടി</p><p class="d" data-f="idi">മുഴക്കം</p><p class="c" data-f="kottaram">തിയേറ്ററുകളിൽ</p></div><figcaption>Film title, Idi and Kottaram</figcaption></figure>
+      <figure class="sheet sheet--tea"><div class="art"><p class="a" data-f="aana">ചായക്കട</p><ul data-f="kari"><li><span>ചായ</span><span>₹12</span></li><li><span>കാപ്പി</span><span>₹15</span></li><li><span>പഴംപൊരി</span><span>₹12</span></li><li><span>പരിപ്പുവട</span><span>₹10</span></li></ul></div><figcaption>Tea shop board, Aana and Kari</figcaption></figure>
+      <figure class="sheet sheet--wedding"><div class="art"><i class="orn" data-f="alankaram">x</i><p class="b" data-f="pookkalam">സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</p><p class="a" data-f="hridyam">കല്യാണം</p><p class="c" data-f="pookkalam">2027 മേയ് 9, ഞായർ</p><i class="orn two" data-f="alankaram">y</i></div><figcaption>Wedding card, Hridyam and Pookkalam</figcaption></figure>
+      <figure class="sheet sheet--sale"><div class="art"><p class="b" data-f="minnal">ദീപാവലി</p><p class="a" data-f="minnal">50%</p><p class="c" data-f="minnal">വിലക്കുറവ്</p><i class="orn" data-f="alankaram">eeeee</i></div><figcaption>Shop offer, Minnal</figcaption></figure>
+      <figure class="sheet sheet--xmas"><div class="art"><i class="orn" data-f="alankaram">s</i><p class="a" data-f="kalyanam">ക്രിസ്മസ്</p><p class="b" data-f="theeram">ആശംസകൾ</p></div><figcaption>Christmas greeting, Kalyanam and Theeram</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 6. Letters -->
+  <section class="letters" id="letters" aria-labelledby="letters-title" data-section="letters">
+    <div class="head">
+      <h2 id="letters-title" data-split>Every letter</h2>
+      <div class="head__side" data-rise><p><span data-letters-about></span> <button type="button" class="inline" data-letters-font></button>.</p></div>
+    </div>
+    <div class="letters__wrap">
+      <div class="letters__big"><div data-big></div><p data-big-note aria-live="polite"></p></div>
+      <div class="letters__grid" data-grid></div>
+    </div>
+  </section>
+
+  <!-- 7. Making -->
+  <section class="making" id="making" aria-labelledby="making-title" data-section="making">
+    <div class="making__pin">
+      <div class="making__copy">
+        <h2 id="making-title" data-split>First a line, then a brush</h2>
+        <ol data-steps>
+          <li><b>One pen line.</b> Each letter begins as the path a hand takes to write it.</li>
+          <li><b>A brush follows it.</b> The line gets its weight from a round, flat or pointed brush.</li>
+          <li><b>Each font holds the brush its own way.</b> The path stays the same, so every font reads clearly.</li>
+        </ol>
+      </div>
+      <div class="making__board" aria-hidden="true"><svg data-making></svg><p data-making-name></p></div>
+    </div>
+  </section>
+
+  <!-- 8. Order -->
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="head">
+      <h2 id="order-title" data-split>Take one, or take the wall</h2>
+      <div class="head__side" data-rise><p>Every font comes with a licence for paid work: posters, flex prints, videos, film titles, packaging and logos. <a href="/licence.html">Read the licence</a>.</p></div>
+    </div>
+    <div class="offers">
+      <article class="offer offer--all">
+        <div class="offer__art" data-gallery></div>
+        <div class="offer__text">
+          <h3>The full pack</h3>
+          <p class="cost">₹<span data-price="all"></span></p>
+          <ul><li>26 lettering fonts</li><li>31 festival ornaments</li><li>28 finished greetings as PNG and SVG</li></ul>
+          <button type="button" class="btn btn--sun" data-all></button>
+        </div>
+      </article>
+      <article class="offer offer--one">
+        <h3>One font</h3>
+        <p class="cost">₹<span data-price="one"></span></p>
+        <p>Pick only what your poster needs. Each font comes as its own download.</p>
+        <a class="link" href="#fonts">Choose fonts</a>
+      </article>
+      <div class="bill" aria-live="polite">
+        <h3>Your order</h3>
+        <ul data-lines></ul>
+        <p class="bill__nudge" data-nudge hidden></p>
+        <p class="bill__sum"><span>Total</span><b>₹<span data-sum>0</span></b></p>
+        <a class="btn" data-send href="#fonts">Choose a font first</a>
+        <p class="bill__how">Rahul replies with how to pay, then sends your fonts by email. This site never asks for card or bank details.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="asks" aria-labelledby="asks-title">
+    <h2 id="asks-title" data-split>Questions</h2>
+    <div>
+      <details><summary>The Malayalam letters don’t join in Photoshop. What do I do?</summary><p>Open Preferences, then Type, and choose World-Ready Layout. Start a new document and type again. In Illustrator and InDesign, choose the World-Ready composer from the Paragraph panel menu.</p></details>
+      <details><summary>Will they work with old ML or FML text?</summary><p>No. These are Unicode fonts, like the Malayalam on your phone. Text typed for old ML or FML fonts has to be converted to Unicode first.</p></details>
+      <details><summary>How do I use the ornaments?</summary><p>Choose Alankaram and type the letters a to z, or the numbers 1 to 5. Each key gives one ornament, such as a pookkalam, a lamp or a snake boat.</p></details>
+      <details><summary>Can my client use the font too?</summary><p>Your client gets the finished work: images, prints, videos and PDFs. A client who wants to type with the font needs their own licence.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__word" lang="ml" aria-hidden="true" data-foot></p>
+  <div class="foot__cols">
+    <p>Designed by Rahul<br><a href="mailto:rmrahul735@gmail.com?subject=Question%20about%20Chuvar%20fonts">rmrahul735@gmail.com</a></p>
+    <p><a href="https://www.instagram.com/rx_hul_r_m" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/in/rahul-r-m-as4548/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p><a href="/licence.html">Licence</a><br><a href="/third-party.txt">Other people’s work</a></p>
+    <p>No trackers. Your order list<br>stays in your browser.</p>
+  </div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
