@@ -1,6 +1,6 @@
 import {
-  AdditiveBlending, CatmullRomCurve3, ClampToEdgeWrapping, Color, DataTexture, BackSide, Group, LatheGeometry, LinearFilter, LinearMipmapLinearFilter, Mesh, PerspectiveCamera,
-  PlaneGeometry, RedFormat, MirroredRepeatWrapping, RepeatWrapping, Scene, ShaderMaterial, Texture, TextureLoader, Vector2, Vector3, Vector4, WebGLRenderer, FrontSide, Matrix4,
+  AdditiveBlending, CatmullRomCurve3, ClampToEdgeWrapping, Color, DataTexture, BackSide, Group, LatheGeometry, LinearFilter, LinearMipmapLinearFilter, Mesh, PerspectiveCamera, ImageBitmapLoader,
+  PlaneGeometry, RedFormat, MirroredRepeatWrapping, RepeatWrapping, Scene, ShaderMaterial, Texture, Vector2, Vector3, Vector4, WebGLRenderer, FrontSide, Matrix4,
 } from 'three';
 import { brassFragment, brassVertex, flameFragment, flameVertex, roomFragment, roomVertex } from './shaders';
 
@@ -12,7 +12,7 @@ export interface WallState {
 }
 
 // width / height of each caption picture, as printed by font/scene.py
-const WORDS: [string, number, number][] = [['chuvar', 2.2378, 3.5], ['vishu', 2.1769, 3.35], ['onam', 2.9425, 4.1], ['deepavali', 3.0404, 4.45]];
+const WORDS: [string, number, number][] = [['chuvar', 2.2378, 3.5], ['vishu', 2.1585, 3.35], ['onam', 3.0476, 4.1], ['deepavali', 2.9907, 4.45]];
 const COATS = ['#efeadb', '#e58704', '#064a33', '#1a2f86'], INKS = ['#15348f', '#a3150f', '#f6f0dc', '#ffb521'];
 const HOURS = [
   { sun: [-.62, .42, .52], col: [3.5, 2.35, 1.35], sky: [.34, .40, .52], palm: 1, flame: 0 },
@@ -29,6 +29,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export class Wall {
   readonly state: WallState = { roll: [1, 0, 0, 0], draw: [0, 0, 0, 0], hour: 0, end: 0, near: 1, pan: 0 };
   readonly ready: Promise<unknown>;
+  private later: (() => Promise<Texture>)[] = [];
   private renderer: WebGLRenderer; private scene = new Scene(); private front = new Scene(); private camera = new PerspectiveCamera(34, 1, .1, 60);
   private u: Record<string, { value: any }>; private lamp = new Group(); private tall = false;
   private pointer = new Vector2(); private eased = new Vector2(); private raf = 0; private running = false; private began = performance.now();
@@ -38,9 +39,11 @@ export class Wall {
     const phone = Math.min(innerWidth, innerHeight) < 700;
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false }); this.renderer.autoClear = false;
     this.ratio = Math.min(devicePixelRatio, phone ? 1.6 : 1.6);
-    const loader = new TextureLoader(), waits: Promise<unknown>[] = [];
-    const tex = (name: string, repeat = false) => {
-      let t!: Texture; waits.push(new Promise((ok, no) => { t = loader.load(`${import.meta.env.BASE_URL}scene/${name}`, ok, undefined, no); }));
+    // decoded away from the main thread, already upside down as WebGL wants it
+    const loader = new ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), waits: Promise<unknown>[] = [];
+    const tex = (name: string, repeat = false, later = false) => {
+      const t = new Texture(), get = async () => { t.image = await loader.loadAsync(`${import.meta.env.BASE_URL}scene/${name}`); t.needsUpdate = true; return t; };
+      t.flipY = false; if (later) this.later.push(get); else waits.push(get());
       t.wrapS = repeat ? RepeatWrapping : ClampToEdgeWrapping; t.wrapT = repeat ? MirroredRepeatWrapping : ClampToEdgeWrapping; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; return { value: t };
     };
     const curve = new CatmullRomCurve3(LAMP.map(([r, y]) => new Vector3(r, y, 0)), false, 'centripetal'), outline = curve.getPoints(300).map((p) => new Vector2(Math.max(0, p.x), p.y));
@@ -51,7 +54,7 @@ export class Wall {
     const flat = new Color().setStyle(page, ''); // as shown on screen, because the last coat skips the light
     this.u = {
       uTime: { value: 0 }, uNight: { value: 0 }, uFlame: { value: 0 }, uSunDir: { value: new Vector3() }, uSunCol: { value: new Vector3() }, uSky: { value: new Vector3() }, uPalm: { value: 1 }, uLamp: { value: new Vector3(2.35, .95, 1.12) },
-      tPlaster: tex('plaster.webp', true), tPalm: tex('palm.webp'), tProfile: { value: profile }, tWord0: tex('word-chuvar.webp'), tWord1: tex('word-vishu.webp'), tWord2: tex('word-onam.webp'), tWord3: tex('word-deepavali.webp'),
+      tPlaster: tex('plaster.webp', true), tPalm: tex('palm.webp'), tProfile: { value: profile }, tWord0: tex('word-chuvar.webp'), tWord1: tex('word-vishu.webp', false, true), tWord2: tex('word-onam.webp', false, true), tWord3: tex('word-deepavali.webp', false, true),
       uCoat: { value: COATS.map(rgb) }, uInk: { value: INKS.map(rgb) }, uPlace: { value: WORDS.map(([, a, w]) => new Vector4(-.15, 1.74, w, w / a)) }, uRoll: { value: [1, 0, 0, 0] }, uDraw: { value: [0, 0, 0, 0] },
       uEnd: { value: 0 }, uPage: { value: new Vector3(flat.r, flat.g, flat.b) }, uEye: { value: new Vector3() }, uRes: { value: new Vector2() }, uUnproject: { value: new Matrix4() },
     };
@@ -71,6 +74,8 @@ export class Wall {
 
   /** The graphics driver compiles in the background, so the page stays responsive meanwhile. */
   compile() { return Promise.all([this.renderer.compileAsync(this.scene, this.camera), this.renderer.compileAsync(this.front, this.camera)]); }
+  /** The three captions painted while scrolling: fetched after the first picture, and sent to the graphics card one at a time. */
+  async rest() { for (const get of this.later.splice(0)) try { this.renderer.initTexture(await get()); } catch { /* that caption stays unpainted */ } }
   warm() { this.frame(performance.now()); performance.mark('drawn'); }
   play() { if (this.running) return; this.running = true; this.last = 0; const loop = (t: number) => { this.frame(t); this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); }
   pause() { this.running = false; cancelAnimationFrame(this.raf); }
@@ -78,8 +83,9 @@ export class Wall {
   private resize = () => {
     const w = this.renderer.domElement.clientWidth || innerWidth, h = this.renderer.domElement.clientHeight || innerHeight;
     this.renderer.setPixelRatio(this.ratio); this.renderer.setSize(w, h, false); this.u.uRes.value.set(Math.floor(w * this.ratio), Math.floor(h * this.ratio));
-    this.camera.aspect = w / h; this.tall = w / h < .9;
-    this.u.uLamp.value.set(this.tall ? .98 : Math.min(2.5, 1.32 * w / h), this.tall ? .8 : .95, this.tall ? 1 : 1.12);
+    const a = w / h; this.camera.aspect = a; this.tall = a < .9;
+    // the lamp keeps its place on the screen, so the waiting picture (scene/blank) lines up with it
+    this.u.uLamp.value.set(this.tall ? .98 : a < 1.6 ? .34 * (8 - 1.12 * a) : Math.min(2.35, 1.32 * a), this.tall ? .8 : .95, this.tall ? 1 : 1.12);
     this.lamp.position.set(this.u.uLamp.value.x, 0, this.u.uLamp.value.y); this.lamp.scale.setScalar(this.u.uLamp.value.z);
     if (!this.running && !this.quiet) this.frame(performance.now());
   };

@@ -17,7 +17,7 @@ export function load(f: Font) {
   return loading.get(f.id)!;
 }
 
-const pen = document.createElement('canvas').getContext('2d')!;
+const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;      // only measures, so it needs no graphics card
 const wide = (t: string) => pen.measureText(t).width;
 
 /* The best way to break the words over n lines. */
