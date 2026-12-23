@@ -45,24 +45,21 @@
 </dialog>
 
 <main>
-  <!-- 1. A pile of posters with your own words on them. Scrolling, pulling or a button tears them off. -->
-  <section class="tear" id="top" aria-labelledby="title">
-    <div class="tear__pin" data-typing>
-      <canvas class="tear__canvas" data-tear aria-hidden="true"></canvas>
-      <input class="tear__box" type="text" data-caption data-poster maxlength="60" lang="ml" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your words on the poster">
-      <i class="tear__caret" aria-hidden="true"></i>
-      <div class="tear__say">
-        <div class="tear__about">
-          <h1 class="tear__title" id="title">Type your words. <br>Tear through 26 Malayalam fonts.</h1>
-          <p class="tear__name is-off" role="status"><b></b><span></span></p>
+  <!-- 1. A pookkalam with your own words in it. Scrolling, the arrow keys or a click on a ring changes the font. -->
+  <section class="bloom" id="top" aria-labelledby="title">
+    <div class="bloom__pin" data-typing>
+      <canvas class="bloom__canvas" data-bloom aria-hidden="true"></canvas>
+      <input class="bloom__box" type="text" data-caption data-petals maxlength="60" lang="ml" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your words in the flower carpet">
+      <i class="bloom__caret" aria-hidden="true"></i>
+      <div class="bloom__say">
+        <div class="bloom__about">
+          <div class="bloom__title"><h1 id="title">Your words, laid in flowers</h1><p>26 Malayalam fonts for posters. <span class="by-mouse">Click</span><span class="by-touch">Tap</span> the middle and type.</p></div>
+          <p class="bloom__name is-off" role="status"><b></b><span></span></p>
         </div>
-        <div class="tear__write"><div data-words></div><div class="mode" role="group" aria-label="Typing" data-mode><button type="button" data-to="ml">Manglish</button><button type="button" data-to="en">English</button></div></div>
-        <div class="tear__do"><button type="button" class="chip" data-take></button><p class="tear__hint"><span class="by-mouse">Click</span><span class="by-touch">Tap</span> the big words to write your own</p></div>
+        <div class="bloom__write"><div data-words></div><div class="mode" role="group" aria-label="Typing" data-mode><button type="button" data-to="ml">Manglish</button><button type="button" data-to="en">English</button></div></div>
+        <div class="bloom__do"><button type="button" class="chip" data-take></button><div class="bloom__steps"><button type="button" data-back disabled>&#8592;</button><button type="button" data-next>&#8594;</button></div></div>
       </div>
-      <div class="tear__next">
-        <button type="button" class="tear__back is-off" data-tear-back>Back</button>
-        <button type="button" class="chip" data-tear-next>Tear to <span data-next-name>Kottaram</span></button>
-      </div>
+      <span class="bloom__tag" data-tag aria-hidden="true"></span>
     </div>
   </section>
 
@@ -202,13 +199,20 @@
   </section>
 </main>
 
-<footer class="foot">
-  <p class="foot__word" lang="ml" aria-hidden="true" data-foot></p>
-  <div class="foot__cols">
-    <p>© 2026 Rahul<br><a href="mailto:rmrahul735@gmail.com?subject=Question%20about%20Chuvar%20fonts">rmrahul735@gmail.com</a></p>
-    <p><a href="https://www.instagram.com/rx_hul_r_m" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/in/rahul-r-m-as4548/" target="_blank" rel="noopener">LinkedIn</a></p>
-    <p><a href="/licence.html">Licence</a><br><a href="/third-party.txt">Other people’s work</a></p>
-    <p class="foot__note">No trackers. Your order list stays in your browser.</p>
+<!-- 9. The end of the day: the wind takes the flowers and leaves the name -->
+<footer class="wind" id="end">
+  <div class="wind__pin">
+    <canvas class="wind__canvas" data-wind aria-hidden="true"></canvas>
+    <div class="wind__say">
+      <h2>The flowers are gone by evening. Your poster stays up.</h2>
+      <div class="wind__do"><button type="button" class="chip" data-last></button><a href="#fonts" class="bloom__next">Choose fonts</a></div>
+    </div>
+    <div class="wind__cols">
+      <p>© 2026 Rahul<br><a href="mailto:rmrahul735@gmail.com?subject=Question%20about%20Chuvar%20fonts">rmrahul735@gmail.com</a></p>
+      <p><a href="https://www.instagram.com/rx_hul_r_m" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/in/rahul-r-m-as4548/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p><a href="/licence.html">Licence</a><br><a href="/third-party.txt">Other people’s work</a></p>
+      <p class="wind__note">No trackers. Your order list stays in your browser.</p>
+    </div>
   </div>
 </footer>
 <script type="module" src="/src/main.ts"></script>

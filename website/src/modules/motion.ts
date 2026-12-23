@@ -40,7 +40,6 @@ export function initMotion() {
   };
   if ($('[data-making]').dataset.ready) board(); else addEventListener('making', board, { once: true });
 
-  gsap.fromTo('[data-foot]', { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   addEventListener('page-height', () => ScrollTrigger.refresh());
   let h = document.body.scrollHeight; new ResizeObserver(() => { if (Math.abs(document.body.scrollHeight - h) > 4) { h = document.body.scrollHeight; ScrollTrigger.refresh(); } }).observe($('main'));
 }
