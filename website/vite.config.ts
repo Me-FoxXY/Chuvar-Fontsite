@@ -27,6 +27,11 @@ export default defineConfig({
         }) },
       ],
     } : html),
+    // search engines look for these two files
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n${site && `Sitemap: ${site}/sitemap.xml\n`}` });
+      if (site) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n  <url><loc>${site}/licence.html</loc></url>\n</urlset>\n` });
+    },
   }, {
     // the 3D wall is loaded separately, so the browser would only find out about it late
     name: 'early-wall',

@@ -43,7 +43,10 @@ Unzip the file and open an installer. They are not signed, so Windows may show a
 
 ## Putting it online
 
-On Vercel, set `website` as the root directory. The rest is in `website/vercel.json`.
+1. On [vercel.com/new](https://vercel.com/new), import this repository.
+2. Leave every setting as it is, with the root directory at the top of the repository, and press Deploy. The settings are in `vercel.json`.
+
+After that, every push to `main` updates the site, and every other branch gets its own preview address. The sharing picture, `robots.txt` and `sitemap.xml` use the address Vercel gives the site. After adding your own domain, deploy once more so that they use it.
 
 ## Rights
 
