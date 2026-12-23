@@ -9,11 +9,12 @@ const ramp = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a
 export async function initWall(still: boolean, readBar: () => void) {
   const section = $('.wall'), canvas = $<HTMLCanvasElement>('[data-wall]'), words = $('[data-words]'), year = $$('[data-year] li'), root = document.documentElement, shade = $('.wall__shade');
   const open = () => root.classList.add('is-open');
+  requestAnimationFrame(() => requestAnimationFrame(open));      // the words and the menu do not wait for the 3D wall
   let wall: Wall;
   try {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no WebGL');
     const { Wall: Make } = await import('../wall/Wall'); wall = new Make(canvas, getComputedStyle(root).getPropertyValue('--page').trim()); await wall.ready; performance.mark('pictures'); await wall.compile(); performance.mark('compiled');
-  } catch { root.classList.add('no-wall'); section.dataset.dark = '0'; open(); ScrollTrigger.refresh(); return; }      // a picture of the wall stands in
+  } catch { root.classList.add('no-wall'); section.dataset.dark = '0'; ScrollTrigger.refresh(); return; }      // a picture of the wall stands in
   const s = wall.state, first = { v: still ? 1 : 0 }; let p = 0;
 
   const set = () => {
@@ -28,11 +29,12 @@ export async function initWall(still: boolean, readBar: () => void) {
     const d = p > .38 && p < .985 ? '1' : '0'; if (section.dataset.dark !== d) { section.dataset.dark = d; readBar(); }
   };
   set(); wall.warm(); canvas.classList.add('is-ready');
-  if (still) { open(); return; }                    // one finished picture, no movement
+  if (still) return;                                // one finished picture, no movement
+  if (import.meta.env.DEV && location.search === '?blank') return;       // hold the empty wall, to take scene/blank.webp and blank-tall.webp
   wall.play();
-  ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom bottom', onUpdate: (t) => { p = t.progress; set(); } });
+  const scroll = ScrollTrigger.create({ trigger: section, start: 'top top', end: 'bottom bottom', onUpdate: (t) => { p = t.progress; set(); } });
   ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onToggle: (t) => (t.isActive ? wall.play() : wall.pause()) });
   document.addEventListener('visibilitychange', () => { if (document.hidden) wall.pause(); else if (ScrollTrigger.isInViewport(section)) wall.play(); });
-  gsap.to(first, { v: 1, duration: 3.4, delay: .5, ease: 'power1.inOut', onUpdate: set });
-  setTimeout(open, 1500);
+  p = scroll.progress; set();                       // somebody may have scrolled already
+  gsap.to(first, { v: 1, duration: 3.4, delay: .6, ease: 'power1.inOut', onUpdate: set });
 }

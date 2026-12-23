@@ -15,15 +15,18 @@ float vnoise(vec2 p) {
 }
 float flicker(float s) { return .86 + .09 * sin(uTime * 7.3 + s) * sin(uTime * 3.1 + s * 2.) + .08 * vnoise(vec2(uTime * 6. + s * 9., s)); }
 
+// beyond its edges the leaf picture would repeat its last pixels as long straight lines
+float within(vec2 u) { vec2 e = smoothstep(vec2(0.), vec2(.07), u) * smoothstep(vec2(0.), vec2(.07), 1. - u); return e.x * e.y; }
+
 // coconut leaves far outside the picture: two layers that sway by different amounts
 float leaves(vec3 p) {
   vec2 q = p.xy + uSunDir.xy / max(uSunDir.z, .2) * -p.z * -1.;
   float a = .035 * sin(uTime * .55) + .018 * sin(uTime * 1.27 + 1.), c = cos(a), s = sin(a);
   vec2 u = mat2(c, s, -s, c) * (q - vec2(-3.2, 3.4)) / 5.6 + vec2(0., 1.);
-  float near = texture2D(tPalm, u, 2.2).r;
+  float near = texture2D(tPalm, u, 2.2).r * within(u);
   a = -.028 * sin(uTime * .43 + 2.); c = cos(a); s = sin(a);
   vec2 v = mat2(c, s, -s, c) * (vec2(-q.x, q.y) - vec2(-4.1, 3.9)) / 7.2 + vec2(0., 1.);
-  float far = texture2D(tPalm, v, 3.6).r;
+  float far = texture2D(tPalm, v, 3.6).r * within(v);
   return 1. - uPalm * clamp(near * .82 + far * .62, 0., .93);
 }
 
@@ -37,8 +40,8 @@ float lampShadow(vec3 p) {
   return mix(1., smoothstep(r - soft, r + soft, miss), .92);
 }
 
-vec3 light(vec3 p, vec3 n) {
-  float sun = max(dot(n, uSunDir), 0.) * leaves(p) * lampShadow(p);
+vec3 light(vec3 p, vec3 n, float shade) {                                  // shade: leaves(p), so a caller that also needs it works it out once
+  float sun = max(dot(n, uSunDir), 0.) * shade * lampShadow(p);
   vec3 c = uSunCol * sun + uSky * (.62 + .38 * n.y + .15 * n.z);
   vec3 f = vec3(uLamp.x, 1.0 * uLamp.z, uLamp.y) - p; float d2 = dot(f, f); f /= sqrt(d2);
   float under = smoothstep(-1.5, -.45, -f.y / max(length(f.xz), .05));      // the bowl keeps light off the floor right below
@@ -113,35 +116,36 @@ vec3 wall(vec2 p, float lod, vec3 eye) {
   c = mix(c, vec3(.045, .022, .02), band); c = mix(c, vec3(.55, .5, .42), smoothstep(.006, .003, abs(p.y - edge - .035)) * .55 * step(lod, .5));
   float age = smoothstep(.05, .62, t.g); c *= mix(vec3(.60, .52, .43), vec3(1.05), mix(age, 1., .25 + .2 * body)); c *= .95 + .1 * t.b;
   vec3 n = normalize(vec3(-hx * 2.6, -hy * 1.3, .42 + .12 * body));
-  vec3 P = vec3(p, 0.), col = c * light(P, n);
+  vec3 P = vec3(p, 0.); float shade = leaves(P); vec3 col = c * light(P, n, shade);
   vec3 v = normalize(eye - P); float g = mix(18., 70., wet);
-  float s = pow(max(dot(n, normalize(v + uSunDir)), 0.), g) * leaves(P); col += uSunCol * s * (.018 + .10 * wet + .02 * body);
+  float s = pow(max(dot(n, normalize(v + uSunDir)), 0.), g) * shade; col += uSunCol * s * (.018 + .10 * wet + .02 * body);
   col *= mix(.55, 1., smoothstep(0., .12, p.y)) ;                        // the corner where wall meets floor
   return col;
 }
 
-vec3 floorAt(vec3 p, vec3 rd) {
+// The floor without what it mirrors. It says where the mirrored ray meets the wall and how strongly it shows, so that main()
+// needs wall() only once: browsers copy the whole function for every call, and two copies doubled the wait before the first picture.
+vec3 floorAt(vec3 p, vec3 rd, out vec2 at, out float lod, out float gain) {
   vec2 u = p.xz / 3.1; vec3 t = texture2D(tPlaster, u, 0.).rgb;
   vec2 seam = abs(fract(p.xz / vec2(2.6, 2.6) + vec2(.5, .02)) - .5); float line = smoothstep(.0035, .0012, .5 - max(seam.x, seam.y));
   vec3 c = vec3(.20, .030, .020) * (.72 + .5 * t.g) * (1. - .5 * line);
   float calm = 1. / (1. + 1.6 * p.z);                                     // far reflections would break up on an uneven floor
   vec3 n = normalize(vec3((t.r - .5) * .05 * calm, 1., (t.g - .5) * .03 * calm));
   float foot = length(p.xz - uLamp.xy) / uLamp.z; float ao = smoothstep(.14, .5, foot) * smoothstep(-.02, .5, p.z);
-  vec3 col = c * light(p, n) * mix(.35, 1., ao);
+  vec3 col = c * light(p, n, leaves(p)) * mix(.35, 1., ao);
   vec3 r = reflect(rd, n); float k = -p.z / min(r.z, -.02); vec3 h = p + r * k;
   float fres = .13 + .87 * pow(1. - max(dot(-rd, n), 0.), 4.);
-  vec3 seen = h.y < 5. ? wall(h.xy, 1.2 + 1.3 * clamp(k, 0., 2.), p) : uSky;
-  col += seen * fres * .9 * exp(-max(k - 2., 0.) * .13) * (1. - .4 * line) * (.75 + .5 * t.g);
+  at = h.xy; lod = 1.2 + 1.3 * clamp(k, 0., 2.); gain = fres * .9 * exp(-max(k - 2., 0.) * .13) * (1. - .4 * line) * (.75 + .5 * t.g);
   vec3 f = vec3(uLamp.x, 1. * uLamp.z, uLamp.y) - p; float a = max(dot(f, r), 0.); float d = length(f - r * a);
   col += vec3(1., .5, .16) * uFlame * flicker(0.) * exp(-d * 9.) * fres * 1.6;
   return col;
 }
 
 void main() {
-  vec3 rd = normalize(vRay); vec3 col;
-  float tw = -uEye.z / rd.z; vec3 p = uEye + rd * tw;
-  if (rd.z < 0. && p.y > 0.) col = wall(p.xy, 0., uEye);
-  else { float tf = -uEye.y / min(rd.y, -.001); col = floorAt(uEye + rd * tf, rd); }
+  vec3 rd = normalize(vRay), col = vec3(0.), eye = uEye; float lod = 0., gain = 1.;
+  vec3 p = uEye - rd * (uEye.z / rd.z); vec2 at = p.xy;
+  if (rd.z >= 0. || p.y <= 0.) { eye = uEye - rd * (uEye.y / min(rd.y, -.001)); col = floorAt(eye, rd, at, lod, gain); }
+  col += gain * (at.y < 5. || lod == 0. ? wall(at, lod, eye) : uSky);
   col = grade(col, gl_FragCoord.xy, uRes);
   col = mix(col, uPage, pageCoat(gl_FragCoord.xy, uRes, uEnd));
   gl_FragColor = vec4(col, 1.);
