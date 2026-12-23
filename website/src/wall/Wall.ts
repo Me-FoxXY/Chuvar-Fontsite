@@ -51,7 +51,7 @@ export class Wall {
     const flat = new Color().setStyle(page, ''); // as shown on screen, because the last coat skips the light
     this.u = {
       uTime: { value: 0 }, uNight: { value: 0 }, uFlame: { value: 0 }, uSunDir: { value: new Vector3() }, uSunCol: { value: new Vector3() }, uSky: { value: new Vector3() }, uPalm: { value: 1 }, uLamp: { value: new Vector3(2.35, .95, 1.12) },
-      tPlaster: tex('plaster.jpg', true), tPalm: tex('palm.jpg'), tProfile: { value: profile }, tWord0: tex('word-chuvar.png'), tWord1: tex('word-vishu.png'), tWord2: tex('word-onam.png'), tWord3: tex('word-deepavali.png'),
+      tPlaster: tex('plaster.webp', true), tPalm: tex('palm.webp'), tProfile: { value: profile }, tWord0: tex('word-chuvar.webp'), tWord1: tex('word-vishu.webp'), tWord2: tex('word-onam.webp'), tWord3: tex('word-deepavali.webp'),
       uCoat: { value: COATS.map(rgb) }, uInk: { value: INKS.map(rgb) }, uPlace: { value: WORDS.map(([, a, w]) => new Vector4(-.15, 1.74, w, w / a)) }, uRoll: { value: [1, 0, 0, 0] }, uDraw: { value: [0, 0, 0, 0] },
       uEnd: { value: 0 }, uPage: { value: new Vector3(flat.r, flat.g, flat.b) }, uEye: { value: new Vector3() }, uRes: { value: new Vector2() }, uUnproject: { value: new Matrix4() },
     };

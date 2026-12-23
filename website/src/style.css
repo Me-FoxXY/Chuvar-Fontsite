@@ -54,7 +54,10 @@ h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; line-height
 /* ---------- the wall ---------- */
 .wall { height: 100svh; }
 .moves:not(.no-wall) .wall { height: 720svh; }
-.wall__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #e6e0d0; }
+.wall__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+/* the same wall as a picture, shown until the 3D one is ready */
+.wall__pin { background: #e6e0d0 url(/scene/blank.webp) center / cover; }
+@media (max-aspect-ratio: 9/10) { .wall__pin { background-image: url(/scene/blank-tall.webp); } }
 .no-wall .wall__pin { background: url(/scene/still.webp) center / cover; }
 .wall__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.1s; }
 .wall__canvas.is-ready { opacity: 1; }
@@ -140,7 +143,7 @@ html:not(.moves) .wall__cue, .no-wall .wall__cue { display: none; }
 .is-held .sheet { --h: calc(100svh - 7rem - 5rem - clamp(4.6rem, min(8vw, 14svh), 8rem)); }
 .sheet figcaption { color: #f3efe2c0; font-size: .95rem; }
 .art { position: relative; height: var(--h); width: calc(var(--h) * var(--r, .74)); container-type: size; overflow: hidden; box-shadow: 0 2.5rem 4rem -2rem #0008; }
-.art::after { content: ''; position: absolute; inset: 0; background: url(/scene/plaster.jpg) center / cover; mix-blend-mode: soft-light; filter: grayscale(1) contrast(1.5); opacity: .55; pointer-events: none; }
+.art::after { content: ''; position: absolute; inset: 0; background: url(/scene/plaster.webp) center / cover; mix-blend-mode: soft-light; filter: grayscale(1) contrast(1.5); opacity: .55; pointer-events: none; }
 .art p { position: absolute; left: 6cqw; right: 6cqw; height: var(--t); top: var(--y); }
 .art p svg { width: 100%; height: 100%; fill: currentColor; display: block; overflow: visible; }
 .orn { position: absolute; font-style: normal; line-height: 1; white-space: nowrap; left: 50%; translate: -50% 0; }
