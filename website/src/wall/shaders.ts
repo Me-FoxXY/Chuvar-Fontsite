@@ -15,15 +15,18 @@ float vnoise(vec2 p) {
 }
 float flicker(float s) { return .86 + .09 * sin(uTime * 7.3 + s) * sin(uTime * 3.1 + s * 2.) + .08 * vnoise(vec2(uTime * 6. + s * 9., s)); }
 
+// beyond its edges the leaf picture would repeat its last pixels as long straight lines
+float within(vec2 u) { vec2 e = smoothstep(vec2(0.), vec2(.07), u) * smoothstep(vec2(0.), vec2(.07), 1. - u); return e.x * e.y; }
+
 // coconut leaves far outside the picture: two layers that sway by different amounts
 float leaves(vec3 p) {
   vec2 q = p.xy + uSunDir.xy / max(uSunDir.z, .2) * -p.z * -1.;
   float a = .035 * sin(uTime * .55) + .018 * sin(uTime * 1.27 + 1.), c = cos(a), s = sin(a);
   vec2 u = mat2(c, s, -s, c) * (q - vec2(-3.2, 3.4)) / 5.6 + vec2(0., 1.);
-  float near = texture2D(tPalm, u, 2.2).r;
+  float near = texture2D(tPalm, u, 2.2).r * within(u);
   a = -.028 * sin(uTime * .43 + 2.); c = cos(a); s = sin(a);
   vec2 v = mat2(c, s, -s, c) * (vec2(-q.x, q.y) - vec2(-4.1, 3.9)) / 7.2 + vec2(0., 1.);
-  float far = texture2D(tPalm, v, 3.6).r;
+  float far = texture2D(tPalm, v, 3.6).r * within(v);
   return 1. - uPalm * clamp(near * .82 + far * .62, 0., .93);
 }
 
