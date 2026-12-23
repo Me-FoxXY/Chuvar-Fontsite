@@ -23,7 +23,7 @@ On Windows, double-click `Start website.cmd`. Or, inside `website/` (needs Node.
 | --- | --- |
 | `website/index.html` | Page text and posters |
 | `website/src/style.css` | Colours and layout |
-| `website/src/order.ts` | Prices and the email address for orders |
+| `website/src/prices.ts` | Prices and the email address for orders |
 | `website/src/fonts.ts` | Font names, sample words and colours (made by a script) |
 | `website/src/wall/` | The painted 3D wall |
 | `website/public/licence.html` | The font licence |

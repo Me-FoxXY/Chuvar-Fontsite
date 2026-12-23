@@ -1,7 +1,6 @@
 import { FONTS } from './fonts';
-
-// Prices and address: change them here.
-export const PRICE_ONE = 99, PRICE_ALL = 499, EMAIL = 'rmrahul735@gmail.com';
+import { EMAIL, PRICE_ALL, PRICE_ONE } from './prices';
+export { PRICE_ALL, PRICE_ONE };
 
 let picked: Set<string>;
 try { picked = new Set((JSON.parse(localStorage.getItem('chuvar-order') || '[]') as string[]).filter((x) => x === 'all' || FONTS.some((f) => f.id === x))); } catch { picked = new Set(); }
