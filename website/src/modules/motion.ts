@@ -25,16 +25,18 @@ export function initMotion() {
   });
 
   /* one letter, from its pen line to six fonts */
-  const board = () => {
+  let set = (_: number) => {};
+  $('.making').classList.add('is-held'); const scroll = ScrollTrigger.create({ trigger: '.making', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (t) => set(t.progress) });
+  const board = () => {                             // the drawing itself arrives when the page comes near
     const svg = $<SVGSVGElement>('[data-making]'), lines = $$<SVGPathElement>('.line', svg), brush = $$<SVGPathElement>('.brush', svg), forms = $$<SVGPathElement>('.form', svg), steps = $$('[data-steps] li'), name = $('[data-making-name]');
-    const set = (p: number) => {
+    set = (p: number) => {
       const a = part(p, .02, .34), b = part(p, .34, .56), c = part(p, .58, .98), n = lines.length;
       lines.forEach((l, i) => { const q = part(a, i / n, (i + 1) / n); l.style.strokeDashoffset = String(1 - q); l.style.opacity = q ? String(1 - part(c, 0, .06)) : '0'; });
       brush.forEach((l, i) => { const q = part(b, i / n, (i + 1) / n); l.style.strokeDashoffset = String(1 - q); l.style.opacity = q && c < .02 ? '1' : '0'; });
       const k = c < .02 ? -1 : Math.min(forms.length - 1, Math.floor(c * forms.length * .999)); forms.forEach((f, i) => f.classList.toggle('is-on', i === k)); name.textContent = k < 0 ? '' : forms[k].dataset.name!;
       steps.forEach((s, i) => s.classList.toggle('is-on', i === (p < .34 ? 0 : p < .57 ? 1 : 2)));
     };
-    $('.making').classList.add('is-held'); set(0); ScrollTrigger.create({ trigger: '.making', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (t) => set(t.progress) }); ScrollTrigger.refresh();
+    set(scroll.progress);
   };
   if ($('[data-making]').dataset.ready) board(); else addEventListener('making', board, { once: true });
 

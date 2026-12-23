@@ -20,7 +20,7 @@ if (!still) {
 }
 export const go = (to: HTMLElement | number, quick = false) => {
   if (lenis) lenis.scrollTo(to, { duration: quick ? .01 : 1.6, easing: (t) => 1 - Math.pow(1 - t, 4), force: true, onComplete: () => {
-    if (typeof to !== 'number' && Math.abs(to.getBoundingClientRect().top) > 90) lenis!.scrollTo(to, { duration: .5, force: true });      // something above changed height on the way
+    if (typeof to !== 'number' && Math.abs(to.getBoundingClientRect().top - parseFloat(getComputedStyle(to).scrollMarginTop)) > 6) lenis!.scrollTo(to, { duration: .5, force: true });      // something above changed height on the way
   } });
   else if (typeof to === 'number') scrollTo(0, to); else to.scrollIntoView();
 };
@@ -29,22 +29,28 @@ document.addEventListener('click', (e) => {
   const target = $(a.getAttribute('href')!); if (target) { e.preventDefault(); go(a.hash === '#wall' ? 0 : target); }
 });
 
+/* ---------- the menu on phones ---------- */
+const menu = $<HTMLDialogElement>('[data-menu]');
+$('[data-menu-open]').onclick = () => { menu.showModal(); lenis?.stop(); };
+$('[data-menu-close]').onclick = () => menu.close();
+menu.addEventListener('close', () => lenis?.start());
+menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) { lenis?.start(); menu.close(); } });      // started first: starting would cancel the scroll to the chapter
+
 /* ---------- which chapter, and whether the bar sits on something dark ---------- */
-const nav = $('[data-nav]'), links = $$<HTMLAnchorElement>('[data-chapter]'), chapters = $$('[data-section]'), dark = $$('.work, .making, .foot'), wall = $('.wall'), board = $('.try');
+const nav = $('[data-nav]'), links = $$<HTMLAnchorElement>('[data-chapter]'), chapters = $$('[data-section]'), dark = $$('.street, .work, .making, .foot'), say = $('.say'), wall = $('.wall'), board = $('.try');
 const covers = (n: Element, y: number) => { const r = n.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
 export const readBar = () => {
   const now = chapters.find((c) => covers(c, innerHeight / 2))?.dataset.section;
   links.forEach((a) => { a.classList.toggle('is-on', a.dataset.chapter === now); if (a.dataset.chapter === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   nav.classList.toggle('on-dark', dark.some((d) => covers(d, 34)) || (covers(board, 34) && board.dataset.dark === '1') || (covers(wall, 34) && wall.dataset.dark === '1'));
-  const under = [board, ...dark].find((d) => covers(d, 34));
+  const under = [say, board, ...dark].find((d) => covers(d, 34));
   nav.style.setProperty('--bar', under ? getComputedStyle(under).getPropertyValue('--ground') : ''); nav.classList.toggle('is-solid', !covers(wall, 34));
 };
 addEventListener('scroll', readBar, { passive: true }); addEventListener('resize', readBar);
 
-initOrder(go);
-initSections(go);
 initWall(still, readBar);
-if (!still) document.fonts.ready.then(() => { initMotion(); ScrollTrigger.refresh(); });
+initOrder(go);
+const built = initSections(go).then(() => document.fonts.ready).then(() => { if (!still) { initMotion(); ScrollTrigger.refresh(); } });
 readBar();
 // a link such as /#font-idi opens that font in the tester
-addEventListener('load', () => { const id = location.hash; if (id.length > 1 && !id.startsWith('#font-')) { const t = document.querySelector<HTMLElement>(id); if (t) go(t, true); } });
+built.then(() => { const id = location.hash; if (id.length > 1 && !id.startsWith('#font-')) { const t = document.querySelector<HTMLElement>(id); if (t) go(t, true); } });

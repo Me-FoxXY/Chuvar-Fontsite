@@ -28,8 +28,21 @@
     <a href="#letters" data-chapter="letters">Letters</a>
     <a href="#making" data-chapter="making">Making</a>
   </nav>
+  <button type="button" class="nav__menu" data-menu-open aria-haspopup="dialog">Menu</button>
   <a class="nav__order" href="#order">Order <span data-count>0</span></a>
 </header>
+
+<dialog class="menu" data-menu aria-label="Menu">
+  <button type="button" class="menu__close" data-menu-close>Close</button>
+  <nav aria-label="Chapters">
+    <a href="#fonts">Fonts</a>
+    <a href="#try">Try</a>
+    <a href="#letters">Letters</a>
+    <a href="#making">Making</a>
+    <a href="#order">Order</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</dialog>
 
 <main>
   <!-- 1. One wall, repainted for each festival. The scroll holds the brush. -->
@@ -38,7 +51,10 @@
       <canvas class="wall__canvas" data-wall aria-hidden="true"></canvas>
       <div class="wall__shade" aria-hidden="true"></div>
       <div class="wall__words" data-words>
-        <h1 id="title">Twenty-six Malayalam fonts, drawn for&nbsp;posters</h1>
+        <div>
+          <h1 id="title">Twenty-six Malayalam fonts, drawn for&nbsp;posters</h1>
+          <p class="wall__do"><a class="btn btn--sun" href="#try">Try your caption</a> <a class="link" href="#fonts">See all fonts</a></p>
+        </div>
         <p class="wall__cue">Scroll to paint the wall</p>
       </div>
       <ol class="wall__year" data-year aria-label="Captions painted on the wall">
@@ -57,14 +73,22 @@
 
   <!-- 3. The fonts -->
   <section class="fonts" id="fonts" aria-labelledby="fonts-title" data-section="fonts">
-    <div class="head">
-      <h2 id="fonts-title" data-split>The fonts</h2>
-      <div class="head__side" data-rise>
-        <p>Each has Malayalam, English, numbers and signs. Choose one to try your own words in it.</p>
-        <div class="filter" role="group" aria-label="Kind of font" data-filter></div>
+    <div class="say" data-typing>
+      <div class="say__top">
+        <h2 id="fonts-title" data-split>Write on the wall</h2>
+        <div class="mode" role="group" aria-label="Typing" data-mode><button type="button" data-to="ml">Manglish</button><button type="button" data-to="en">English</button></div>
       </div>
+      <div class="say__field"><input type="text" data-caption maxlength="60" lang="ml" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-say aria-label="Your caption" placeholder="ഓണാശംസകൾ"><i class="say__caret" data-caret aria-hidden="true"></i></div>
+      <svg class="say__stroke" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9c96-4 214 1 330-3 168-4 322 2 468-1 132-3 262-1 394-4l-13 5 9 3-20 3 12 4-31 2c-190 3-372-1-560 3-196 3-388-2-566 2l14-4-24-2 11-3-29-2z"/></svg>
+      <div class="say__words" data-words><p>Type the way you text. All twenty-six fonts below paint your words.</p></div>
     </div>
-    <ul class="rows" data-rows></ul>
+    <div class="street">
+      <div class="tools" data-tools>
+        <div class="filter" role="group" aria-label="Kind of font" data-filter></div>
+        <div class="tools__say"><input type="text" data-caption maxlength="60" lang="ml" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your caption" placeholder="Your caption"></div>
+      </div>
+      <ul class="rows" data-rows></ul>
+    </div>
   </section>
 
   <!-- 4. Try -->
@@ -73,18 +97,18 @@
       <h2 id="try-title" class="visually-hidden">Try the fonts</h2>
       <div class="try__font">
         <button type="button" data-step="-1" aria-label="Previous font">&#8592;</button>
-        <label><span class="visually-hidden">Font</span><select data-pick></select></label>
+        <button type="button" class="try__pick" data-pick aria-expanded="false" aria-controls="pick-list"><span data-pick-name></span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 3c3 3 6 5 10 9 4-4 7-6 10-9"/></svg></button>
         <button type="button" data-step="1" aria-label="Next font">&#8594;</button>
       </div>
       <div class="try__coats" data-coats role="group" aria-label="Wall colour"></div>
     </div>
     <div class="try__board" data-board role="img"></div>
-    <div class="try__bar">
-      <label class="try__say"><span>Your caption</span><input type="text" data-caption maxlength="60" lang="ml" placeholder="ഓണാശംസകൾ" enterkeyhint="done" autocomplete="off" spellcheck="false"></label>
-      <label class="check"><input type="checkbox" data-keys> Type Malayalam with English keys</label>
+    <div class="try__list" id="pick-list" role="group" aria-label="Choose a font" data-pick-list data-lenis-prevent hidden></div>
+    <div class="try__bar" data-typing>
+      <div class="try__say"><label for="try-caption">Your caption</label><input id="try-caption" type="text" data-caption maxlength="60" lang="ml" placeholder="onashamsakal" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <div class="mode" role="group" aria-label="Typing" data-mode><button type="button" data-to="ml">Manglish</button><button type="button" data-to="en">English</button></div>
       <button type="button" class="btn" data-add-current></button>
     </div>
-    <p class="try__hint" data-hint hidden>Type <b>ONam</b> for <span lang="ml">ഓണം</span> and <b>kalyaaNam</b> for <span lang="ml">കല്യാണം</span>. Capitals change the letter: <b>N</b> <span lang="ml">ണ</span>, <b>L</b> <span lang="ml">ള</span>, <b>T</b> <span lang="ml">ട</span>. Double a vowel to make it long: <b>aa</b>, <b>ee</b>, <b>oo</b>.</p>
   </section>
 
   <!-- 5. Posters -->
@@ -143,6 +167,7 @@
           <h3>The full pack</h3>
           <p class="cost">₹<span data-price="all"></span></p>
           <ul><li>26 lettering fonts</li><li>31 festival ornaments</li><li>28 finished greetings as PNG and SVG</li></ul>
+          <p class="offer__save" data-save></p>
           <button type="button" class="btn btn--sun" data-all></button>
         </div>
       </article>
@@ -152,20 +177,22 @@
         <p>Pick only what your poster needs. Each font comes as its own download.</p>
         <a class="link" href="#fonts">Choose fonts</a>
       </article>
-      <div class="bill" aria-live="polite">
+      <div class="bill" id="bill" aria-live="polite">
         <h3>Your order</h3>
+        <p data-empty>Nothing here yet. Add fonts from the list, or take the full pack.</p>
         <ul data-lines></ul>
         <p class="bill__nudge" data-nudge hidden></p>
-        <p class="bill__sum"><span>Total</span><b>₹<span data-sum>0</span></b></p>
+        <p class="bill__sum" data-total><span>Total</span><b>₹<span data-sum>0</span></b></p>
         <a class="btn" data-send href="#fonts">Choose a font first</a>
         <p class="bill__how">Rahul replies with how to pay, then sends your fonts by email. This site never asks for card or bank details.</p>
       </div>
     </div>
   </section>
 
-  <section class="asks" aria-labelledby="asks-title">
+  <section class="asks" id="questions" aria-labelledby="asks-title">
     <h2 id="asks-title" data-split>Questions</h2>
     <div>
+      <details><summary>How do I pay and get my fonts?</summary><p>Add fonts to your order and send it by email. Rahul replies with how to pay, then sends your fonts by email.</p></details>
       <details><summary>The Malayalam letters don’t join in Photoshop. What do I do?</summary><p>Open Preferences, then Type, and choose World-Ready Layout. Start a new document and type again. In Illustrator and InDesign, choose the World-Ready composer from the Paragraph panel menu.</p></details>
       <details><summary>Will they work with old ML or FML text?</summary><p>No. These are Unicode fonts, like the Malayalam on your phone. Text typed for old ML or FML fonts has to be converted to Unicode first.</p></details>
       <details><summary>How do I use the ornaments?</summary><p>Choose Alankaram and type the letters a to z, or the numbers 1 to 5. Each key gives one ornament, such as a pookkalam, a lamp or a snake boat.</p></details>
@@ -177,10 +204,10 @@
 <footer class="foot">
   <p class="foot__word" lang="ml" aria-hidden="true" data-foot></p>
   <div class="foot__cols">
-    <p>Designed by Rahul<br><a href="mailto:rmrahul735@gmail.com?subject=Question%20about%20Chuvar%20fonts">rmrahul735@gmail.com</a></p>
+    <p>© 2026 Rahul<br><a href="mailto:rmrahul735@gmail.com?subject=Question%20about%20Chuvar%20fonts">rmrahul735@gmail.com</a></p>
     <p><a href="https://www.instagram.com/rx_hul_r_m" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/in/rahul-r-m-as4548/" target="_blank" rel="noopener">LinkedIn</a></p>
     <p><a href="/licence.html">Licence</a><br><a href="/third-party.txt">Other people’s work</a></p>
-    <p>No trackers. Your order list<br>stays in your browser.</p>
+    <p class="foot__note">No trackers. Your order list stays in your browser.</p>
   </div>
 </footer>
 <script type="module" src="/src/main.ts"></script>
