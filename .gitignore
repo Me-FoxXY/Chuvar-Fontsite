@@ -4,13 +4,15 @@ website/dist/
 __pycache__/
 
 # This repository is public. The things we sell stay on Rahul's computer:
-# finished fonts, the scripts that draw them, greeting artwork and packages
+# finished fonts, the scripts that draw them, greeting artwork and packages.
+# Only the zip of installers is posted, because Rahul chose to (23 December 2026)
 /font/
 /artwork/
 /packages/
 *.ttf
 *.otf
 *.zip
+!/installers/Chuvar-installers.zip
 
 # Old version of the site
 /website-v1/

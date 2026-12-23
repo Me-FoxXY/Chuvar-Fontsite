@@ -27,8 +27,15 @@ On Windows, double-click `Start website.cmd`. Or, inside `website/` (needs Node.
 | `website/src/fonts.ts` | Font names, sample words and colours (made by a script) |
 | `website/src/wall/` | The painted 3D wall |
 | `website/public/licence.html` | The font licence |
+| `installers/` | The Windows installers, in one zip |
 
-The finished fonts, the artwork and the scripts that make them are for sale, so they are not in this public repository.
+The artwork and the scripts that make the fonts are not in this repository.
+
+## Installers
+
+`installers/Chuvar-installers.zip` holds 28 installers for Windows: one for each font, and `Install Chuvar (all fonts).exe` for the whole set. In that one you choose Malayalam, English or both, and which fonts to install. Every installer can also uninstall.
+
+Unzip the file and open an installer. They are not signed, so Windows may show a warning the first time.
 
 ## Working on it
 
@@ -40,5 +47,5 @@ On Vercel, set `website` as the root directory. The rest is in `website/vercel.j
 
 ## Rights
 
-© 2026 Rahul. All rights reserved. The fonts in `website/public/fonts/` are previews for this site and may not be used anywhere else.
+© 2026 Rahul. All rights reserved. The fonts in `website/public/fonts/` are previews for this site and may not be used anywhere else. The fonts in the installers are covered by the font licence.
 Libraries and fonts by other people are listed in `website/public/third-party.txt`.
