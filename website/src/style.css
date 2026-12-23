@@ -69,34 +69,69 @@ h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; line-height
 .menu nav a { font-size: clamp(2.2rem, 7.2svh, 3.5rem); font-weight: 500; letter-spacing: -.04em; line-height: 1; text-decoration: none; padding: .32em 0; }
 .menu :focus-visible { outline-color: var(--sun); }
 
-/* ---------- the wall ---------- */
-.wall { height: 100svh; }
-.moves:not(.no-wall) .wall { height: 720svh; }
-.wall__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-/* the same wall as a picture, shown until the 3D one is ready */
-/* the empty wall, until the 3D is ready: each picture has the widest or tallest shape of its range, so cropping it matches the camera */
-.wall__pin { background: #e6e0d0 url(/scene/blank.webp) center / cover; }
-@media (max-aspect-ratio: 16/10) { .wall__pin { background-image: url(/scene/blank-mid.webp); } }
-@media (max-aspect-ratio: 9/10) { .wall__pin { background-image: url(/scene/blank-tall.webp); } }
-.no-wall .wall__pin { background: url(/scene/still.webp) center / cover; }
-.wall__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s; }
-.wall__canvas.is-ready { opacity: 1; }
-.no-wall .wall__canvas { display: none; }
-.wall__shade { position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(#0000, #1a050366 45%, #1a0503d9); pointer-events: none; opacity: .75; }
-.wall__words { position: absolute; left: var(--edge); bottom: clamp(1.5rem, 3.4vw, 2.75rem); right: var(--edge); display: flex; justify-content: space-between; align-items: end; gap: 2rem; color: var(--lime); }
-.wall__words h1 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; max-width: 14em; }
-.wall__do { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; margin-top: 1.3rem; }
-.wall__cue { font-weight: 500; padding-right: 0; white-space: nowrap; }
-.wall__words > * { transition: opacity 1.2s .1s, transform 1.4s cubic-bezier(.2, .7, .2, 1) .1s; }
-.moves:not(.is-open) .wall__words > * { opacity: 0; transform: translateY(1.2rem); }
-.wall__year { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(1.4rem, 3.2vw, 2.6rem); display: flex; gap: clamp(1.5rem, 4vw, 3.5rem); color: var(--lime); opacity: 0; transition: opacity .6s; pointer-events: none; }
-.wall__year.is-shown { opacity: 1; }
-.wall__year li { opacity: .62; transition: opacity .5s; display: grid; }
-.wall__year li.is-on { opacity: 1; }
-.wall__year span { font-size: 1.35rem; font-weight: 600; line-height: 1.5; }
-.wall__year small { font-size: .95rem; }
-html:not(.moves) .wall__year { display: none; }
-html:not(.moves) .wall__cue, .no-wall .wall__cue { display: none; }
+/* ---------- the posters ---------- */
+.tear { height: 100svh; min-height: 20rem; background: #f5b01c; }
+.moves:not(.no-tear) .tear { height: 400svh; }
+.tear__pin { --over: #14141c; --over-paper: #f5b01c; --under: #f3efe2; --under-paper: #0b5a40; position: sticky; top: 0; height: 100svh; min-height: 20rem; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.tear__pin.is-held { cursor: grabbing; }
+.tear__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; }
+.tear__canvas.is-ready { opacity: 1; }
+/* the real text field lies over the painted words; what you see is the paint */
+.tear__box { position: absolute; left: var(--edge); top: 15%; width: 58%; height: 47%; padding: 0; border: 0; border-radius: 0; background: none; color: transparent; caret-color: transparent; font-size: 1rem; cursor: text; outline-offset: 0; }
+.tear__box::selection { background: none; color: transparent; }
+.tear__box:focus-visible { outline: none; }
+.tear__caret { position: absolute; left: 0; top: 0; background: var(--over); clip-path: polygon(0 3%, 100% 0, 88% 40%, 100% 97%, 8% 100%, 14% 55%); pointer-events: none; opacity: 0; }
+.is-writing .tear__caret { animation: blink-on 1.15s steps(1) infinite; }
+@keyframes blink-on { 0% { opacity: 1; } 55% { opacity: 0; } }
+.tear__say { position: absolute; left: var(--edge); bottom: clamp(1.4rem, 3.4vw, 2.75rem); width: 56%; color: var(--over); display: grid; gap: clamp(1rem, 2.6svh, 1.7rem); justify-items: start; pointer-events: none; }
+.tear__say :is(button, .words) { pointer-events: auto; }
+.tear__about { display: grid; align-items: end; }
+.tear__about > * { grid-area: 1 / 1; transition: opacity .3s, visibility .3s; }
+.tear .is-off { opacity: 0; visibility: hidden; }
+.tear__title { font-size: clamp(1.7rem, 3vw, 2.9rem); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
+.tear__name { display: grid; line-height: 1.25; }
+.tear__name b { font-size: clamp(1.7rem, 3vw, 2.9rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
+.tear__name span { font-size: 1.125rem; font-weight: 500; margin-top: .45rem; }
+.tear__do { display: flex; align-items: center; gap: .6rem 1.4rem; flex-wrap: wrap; }
+.tear__hint { font-weight: 500; }
+.tear__write { --dab: var(--over); display: none; width: 100%; }
+.is-writing .tear__write { display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; }
+.is-writing :is(.tear__about, .tear__hint) { display: none; }
+.tear__write .words { color: var(--over); margin-left: -1.3rem; }
+.tear__write .words li[aria-selected=true], .tear__write .mode button[aria-pressed=true] { color: var(--over-paper); }
+.tear__write .mode { margin-left: -1.15rem; }
+.tear__write [data-words]:has(.words:not([hidden])) { flex: 1 1 100%; min-width: 0; }
+.chip { min-height: 3.1rem; padding: .6rem 1.35rem; font-weight: 600; background: var(--over); color: var(--over-paper); transition: background .25s, color .25s; }
+.tear__next { position: absolute; right: var(--edge); bottom: clamp(1.4rem, 3.4vw, 2.75rem); display: flex; align-items: center; gap: 1.4rem; color: var(--under); }
+.tear__next .chip { background: var(--under); color: var(--under-paper); }
+.tear__back { font-weight: 600; min-height: 3.1rem; padding: 0 .2rem; text-decoration: underline; text-underline-offset: .25em; transition: opacity .3s, visibility .3s; }
+.tear__say, .tear__next { transition: opacity .25s; }
+.is-tearing :is(.tear__say, .tear__next, .tear__box) { opacity: 0; pointer-events: none; }
+.is-tearing .tear__say * { pointer-events: none !important; }
+.moves:not(.is-open) :is(.tear__say, .tear__next) { opacity: 0; }
+.tear__say :focus-visible { outline-color: var(--over); }
+.tear__next :focus-visible { outline-color: var(--under); }
+@media (hover: hover) { .chip:hover { box-shadow: inset 0 0 0 2px currentColor; } }
+.tear__hint span, .nav.on-poster :is(.nav__links, .nav__order) { transition: color .3s; }
+@media (hover: none) { .tear__hint .by-mouse { display: none; } }
+@media (hover: hover) { .tear__hint .by-touch { display: none; } }
+.no-tear .tear__next { color: var(--over); }
+.nav.on-poster { color: var(--nav, #14141c); }
+.nav.is-leaving { opacity: 0; pointer-events: none; transition: opacity .2s; }
+.nav.on-poster .nav__links { color: var(--nav-mid, #14141c); }
+.nav.on-poster .nav__order { color: var(--nav-end, #14141c); }
+.nav.on-poster .nav__order:hover { background: var(--nav-end); color: var(--nav-end-paper); border-color: var(--nav-end); }
+/* standing screens: the poster tears across, near the bottom */
+@media (max-aspect-ratio: 1/1) {
+  .tear__box { left: var(--edge); top: 11.5%; width: 88%; height: 31%; }
+  .tear__say { width: auto; right: var(--edge); bottom: 33.5%; gap: 1rem; }
+  .tear__title br { display: none; }
+  .tear__next { left: var(--edge); bottom: max(1.2rem, env(safe-area-inset-bottom)); justify-content: space-between; flex-direction: row-reverse; }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 45rem) { .tear__say { gap: .8rem; } .tear__hint, .is-writing .tear__do { display: none; } }
+/* a phone on its side */
+@media (min-aspect-ratio: 1/1) and (max-height: 30rem) { .tear__say, .tear__next { bottom: 1rem; } .tear__say { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; width: 64%; gap: 1.4rem; } .tear__title { font-size: 1.05rem; letter-spacing: -.01em; } .tear__name b { font-size: 1.15rem; letter-spacing: 0; } .tear__name span, .tear__hint { display: none; } .is-writing .tear__do { display: none; } }
 
 /* ---------- a sentence ---------- */
 .saying { padding: clamp(5rem, 12vw, 10rem) var(--edge) clamp(6rem, 13vw, 12rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4.5rem); overflow-x: clip; }
@@ -363,9 +398,6 @@ html:not(.moves) .making .brush { opacity: 0; }
   .nav__links { display: none; }
   .nav__menu { display: block; order: -1; grid-column: 2; grid-row: 1; }
   .nav__order { grid-column: 3; }
-  .wall__words { display: grid; gap: .9rem; }
-  .wall__year li { display: none; }
-  .wall__year li.is-on { display: grid; }
   .try__top { padding-top: 5rem; }
   .row, .row.is-wide { grid-column: 1 / -1; min-height: 15rem; }
   .row__open { padding-inline: var(--edge); }
@@ -385,6 +417,5 @@ html:not(.moves) .making .brush { opacity: 0; }
   .offer__art { grid-template-columns: repeat(3, 1fr); }
   .bill li { gap: .9rem; }
 }
-@media (max-width: 40rem) and (max-height: 42rem) { .wall__cue { display: none; } }
 @supports selector(::details-content) { html { interpolate-size: allow-keywords; } details::details-content { height: 0; overflow: clip; transition: height .45s var(--slow), content-visibility .45s allow-discrete; } details[open]::details-content { height: auto; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

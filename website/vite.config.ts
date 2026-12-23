@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     assetsInlineLimit: 0,
-    rollupOptions: { output: { manualChunks: { three: ['three'], motion: ['gsap', 'lenis'] } } },
+    rollupOptions: { output: { manualChunks: { motion: ['gsap', 'lenis'] } } },
   },
   plugins: [{
     name: 'full-addresses',
@@ -31,15 +31,6 @@ export default defineConfig({
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n${site && `Sitemap: ${site}/sitemap.xml\n`}` });
       if (site) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n  <url><loc>${site}/licence.html</loc></url>\n</urlset>\n` });
-    },
-  }, {
-    // the 3D wall is loaded separately, so the browser would only find out about it late
-    name: 'early-wall',
-    transformIndexHtml: {
-      order: 'post',
-      handler: (_, { bundle }) => Object.values(bundle ?? {})
-        .filter((f) => f.type === 'chunk' && ['Wall', 'three'].includes(f.name))
-        .map((f) => ({ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, fetchpriority: 'low', href: `/${f.fileName}` }, injectTo: 'head' as const })),
     },
   }],
 });

@@ -13,7 +13,7 @@ const LETTERS = /[A-Za-z]/, PART = /[A-Za-z\u0d00-\u0d7f\u200c\u200d]/;
 
 export function initTyping(said: (text: string) => void) {
   const boxes = $$<HTMLInputElement>('[data-caption]');
-  const share = (from: HTMLInputElement | null, shown: string) => { boxes.forEach((b) => { if (b !== from && b.value !== shown) b.value = shown; }); said(shown); dispatchEvent(new Event('typed')); };
+  const share = (from: HTMLInputElement | null, shown: string, caret = from?.selectionStart ?? shown.length) => { boxes.forEach((b) => { if (b !== from && b.value !== shown) b.value = shown; }); said(shown); dispatchEvent(new CustomEvent('typed', { detail: { text: shown, at: caret } })); };
 
   boxes.forEach((box, n) => {
     const list = el('ul', { className: 'words', id: `words-${n}`, hidden: true }); list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Malayalam words'); (box.closest('[data-typing]')?.querySelector('[data-words]') ?? box.parentElement!).prepend(list);
@@ -22,7 +22,7 @@ export function initTyping(said: (text: string) => void) {
 
     const shut = () => { list.hidden = true; choices = []; moved = false; box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); };
     const mark = () => { $$('li', list).forEach((li, i) => li.setAttribute('aria-selected', String(i === pick))); box.setAttribute('aria-activedescendant', `${list.id}-${pick}`); const li = list.children[pick] as HTMLElement; list.scrollLeft = li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2; };
-    const show = () => { const v = box.value; share(box, choices.length ? v.slice(0, at[0]) + choices[pick] + v.slice(at[1]) : v); };
+    const show = () => { const v = box.value; if (choices.length) share(box, v.slice(0, at[0]) + choices[pick] + v.slice(at[1]), at[0] + choices[pick].length); else share(box, v); };
     const write = (v: string, caret: number) => { box.value = v; box.setSelectionRange(caret, caret); };
 
     const take = (i: number, more: boolean) => {

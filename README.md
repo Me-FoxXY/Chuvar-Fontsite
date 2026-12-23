@@ -4,9 +4,9 @@ The website for Chuvar (ചുവർ), 26 Malayalam and English fonts for poster
 
 ![The Chuvar website](proofs/website-desktop.png)
 
-The page opens on a painted wall in 3D that is repainted for each festival as you scroll. Visitors write a caption on the wall in Manglish (`onashamsakal` becomes ഓണാശംസകൾ), see it painted in every font, look at every letter, and order by email. The Manglish typing runs in the browser: `website/src/manglish.ts`, with its words in `website/src/words.ts`.
+The page opens on a pile of posters. Visitors write their own caption on the top one and tear through the pile, by scrolling, pulling the paper or with a button, to see it in every font. Captions are typed in Manglish (`onashamsakal` becomes ഓണാശംസകൾ), and the page goes on to every font, every letter and the order by email. The Manglish typing runs in the browser: `website/src/manglish.ts`, with its words in `website/src/words.ts`.
 
-Built with Vite, TypeScript, Three.js, GSAP and Lenis.
+Built with Vite, TypeScript, WebGL, GSAP and Lenis.
 
 ## Run it
 
@@ -25,7 +25,7 @@ On Windows, double-click `Start website.cmd`. Or, inside `website/` (needs Node.
 | `website/src/style.css` | Colours and layout |
 | `website/src/prices.ts` | Prices and the email address for orders |
 | `website/src/fonts.ts` | Font names, sample words and colours (made by a script) |
-| `website/src/wall/` | The painted 3D wall |
+| `website/src/poster/` | The opening: 26 poster designs and the paper that tears |
 | `website/public/licence.html` | The font licence |
 | `installers/` | The Windows installers, in one zip |
 

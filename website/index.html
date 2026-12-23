@@ -21,7 +21,7 @@
 <a class="skip" href="#fonts">Skip to the fonts</a>
 
 <header class="nav" data-nav>
-  <a class="nav__brand" href="#wall" aria-label="Chuvar, back to the start"><span lang="ml" data-brand>ചുവർ</span></a>
+  <a class="nav__brand" href="#top" aria-label="Chuvar, back to the start"><span lang="ml" data-brand>ചുവർ</span></a>
   <nav class="nav__links" aria-label="Chapters">
     <a href="#fonts" data-chapter="fonts">Fonts</a>
     <a href="#try" data-chapter="try">Try</a>
@@ -45,23 +45,24 @@
 </dialog>
 
 <main>
-  <!-- 1. One wall, repainted for each festival. The scroll holds the brush. -->
-  <section class="wall" id="wall" aria-labelledby="title">
-    <div class="wall__pin">
-      <canvas class="wall__canvas" data-wall aria-hidden="true"></canvas>
-      <div class="wall__shade" aria-hidden="true"></div>
-      <div class="wall__words" data-words>
-        <div>
-          <h1 id="title">Twenty-six Malayalam fonts, drawn for&nbsp;posters</h1>
-          <p class="wall__do"><a class="btn btn--sun" href="#try">Try your caption</a> <a class="link" href="#fonts">See all fonts</a></p>
+  <!-- 1. A pile of posters with your own words on them. Scrolling, pulling or a button tears them off. -->
+  <section class="tear" id="top" aria-labelledby="title">
+    <div class="tear__pin" data-typing>
+      <canvas class="tear__canvas" data-tear aria-hidden="true"></canvas>
+      <input class="tear__box" type="text" data-caption data-poster maxlength="60" lang="ml" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your words on the poster">
+      <i class="tear__caret" aria-hidden="true"></i>
+      <div class="tear__say">
+        <div class="tear__about">
+          <h1 class="tear__title" id="title">Type your words. <br>Tear through 26 Malayalam fonts.</h1>
+          <p class="tear__name is-off" role="status"><b></b><span></span></p>
         </div>
-        <p class="wall__cue">Scroll to paint the wall</p>
+        <div class="tear__write"><div data-words></div><div class="mode" role="group" aria-label="Typing" data-mode><button type="button" data-to="ml">Manglish</button><button type="button" data-to="en">English</button></div></div>
+        <div class="tear__do"><button type="button" class="chip" data-take></button><p class="tear__hint"><span class="by-mouse">Click</span><span class="by-touch">Tap</span> the big words to write your own</p></div>
       </div>
-      <ol class="wall__year" data-year aria-label="Captions painted on the wall">
-        <li><span lang="ml">വിഷു</span><small>Vishu, in Theeram</small></li>
-        <li><span lang="ml">ഓണം</span><small>Onam, in Aana</small></li>
-        <li><span lang="ml">ദീപാവലി</span><small>Deepavali, in Theenaalam</small></li>
-      </ol>
+      <div class="tear__next">
+        <button type="button" class="tear__back is-off" data-tear-back>Back</button>
+        <button type="button" class="chip" data-tear-next>Tear to <span data-next-name>Kottaram</span></button>
+      </div>
     </div>
   </section>
 
