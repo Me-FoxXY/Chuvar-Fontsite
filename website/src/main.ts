@@ -6,6 +6,7 @@ import { $, $$ } from './lettering';
 import { initSections } from './modules/sections';
 import { initOrder } from './modules/bill';
 import { initWall } from './modules/opening';
+import { initClosing } from './modules/closing';
 import { initMotion } from './modules/motion';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -37,18 +38,18 @@ menu.addEventListener('close', () => lenis?.start());
 menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) { lenis?.start(); menu.close(); } });      // started first: starting would cancel the scroll to the chapter
 
 /* ---------- which chapter, and whether the bar sits on something dark ---------- */
-const nav = $('[data-nav]'), links = $$<HTMLAnchorElement>('[data-chapter]'), chapters = $$('[data-section]'), dark = $$('.street, .work, .making, .foot'), say = $('.say'), wall = $('.wall'), board = $('.try');
+const nav = $('[data-nav]'), links = $$<HTMLAnchorElement>('[data-chapter]'), chapters = $$('[data-section]'), dark = $$('.street, .work, .making, .roof'), say = $('.say'), wall = $('.wall'), roof = $('.roof'), board = $('.try');
 const covers = (n: Element, y: number) => { const r = n.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
 export const readBar = () => {
   const now = chapters.find((c) => covers(c, innerHeight / 2))?.dataset.section;
   links.forEach((a) => { a.classList.toggle('is-on', a.dataset.chapter === now); if (a.dataset.chapter === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   nav.classList.toggle('on-dark', dark.some((d) => covers(d, 34)) || (covers(board, 34) && board.dataset.dark === '1') || (covers(wall, 34) && wall.dataset.dark === '1'));
   const under = [say, board, ...dark].find((d) => covers(d, 34));
-  nav.style.setProperty('--bar', under ? getComputedStyle(under).getPropertyValue('--ground') : ''); nav.classList.toggle('is-solid', !covers(wall, 34));
+  nav.style.setProperty('--bar', under ? getComputedStyle(under).getPropertyValue('--ground') : ''); nav.classList.toggle('is-solid', !covers(wall, 34) && !covers(roof, 34));
 };
 addEventListener('scroll', readBar, { passive: true }); addEventListener('resize', readBar);
 
-initWall(still, readBar);
+initWall(still, readBar); initClosing(still);
 initOrder(go);
 const built = initSections(go).then(() => document.fonts.ready).then(() => { if (!still) { initMotion(); ScrollTrigger.refresh(); } });
 readBar();

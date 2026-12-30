@@ -16,10 +16,9 @@ export async function initSections(go: (to: HTMLElement) => void) { setNames(); 
 /* do something once, when the page is about two screens away from it */
 function nearly(q: string, fn: () => void) { const o = new IntersectionObserver((l) => { if (l.some((i) => i.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '250%' }); o.observe($(q)); }
 
-/* words set in one of the fonts: the sentence, the posters, the brand and the footer */
+/* words set in one of the fonts: the sentence, the posters and the brand */
 function setNames() {
   setIn($('[data-brand]'), font('utsavam'), .6);
-  const foot = $('[data-foot]'), f = font('utsavam'); load(f).then(() => draw(foot, 'ചുവർ', f, { lines: 1 }));
   /* soon after the page has loaded: these words change the height of the page, so they must be ready before anybody scrolls past */
   const saying = () => setTimeout(() => $$('[data-saying] [data-f]').forEach((n) => setIn(n, font(n.dataset.f!), .56)), 300); if (document.readyState === 'complete') saying(); else addEventListener('load', saying);
   const seen = new IntersectionObserver((list) => list.forEach((i) => { if (i.isIntersecting) { seen.unobserve(i.target); i.target.classList.add('is-near'); $$('[data-f]', i.target).forEach(async (n) => { const g = font(n.dataset.f!); await load(g); n.style.fontFamily = `"${family(g)}"`; if (n.tagName === 'P') { const t = n.textContent!; n.ariaLabel = t; n.setAttribute('role', 'img'); draw(n, t, g, { lines: 1 }); } }); } }), { rootMargin: '900px' });
